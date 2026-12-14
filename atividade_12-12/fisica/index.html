@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Física, Código e Respeito</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <span class="logo">Física, Código e Respeito</span>
+  <nav aria-label="Navegação principal">
+    <a href="#conversor">Conversor</a>
+    <a href="#fisica-ti">Física na TI</a>
+    <a href="#fisicos">Físicos</a>
+    <a href="#respeito">Respeito</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- 01 - CONVERSOR DE TEMPERATURA -->
+  <section id="conversor">
+    <h1>Conversor de temperatura</h1>
+    <p class="dica">Converta entre graus Celsius (°C) e Fahrenheit (°F).</p>
+
+    <form id="form-temp" class="box" novalidate>
+      <label for="escala">Converter de
+        <select id="escala">
+          <option value="C">Celsius (°C) para Fahrenheit (°F)</option>
+          <option value="F">Fahrenheit (°F) para Celsius (°C)</option>
+        </select>
+      </label>
+      <label for="valor">Temperatura em <span id="un-origem">°C</span>
+        <input id="valor" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 36,5">
+      </label>
+      <div class="botoes">
+        <button type="submit">Converter</button>
+        <button type="button" id="inverter" class="sec">Inverter escala</button>
+        <button type="button" id="limpar" class="sec">Limpar</button>
+      </div>
+      <p id="resultado" class="resultado" role="status" aria-live="polite"></p>
+      <p id="formula" class="dica"></p>
+    </form>
+  </section>
+
+  <!-- 02 - IMPORTÂNCIA DA FÍSICA NA TI -->
+  <section id="fisica-ti">
+    <h2>A Física por trás da TI</h2>
+    <p>Todo computador, celular ou rede funciona graças a fenômenos físicos. Estes são quatro exemplos do dia a dia.</p>
+    <div class="grid">
+      <article class="card">
+        <h3>Semicondutores e transistores</h3>
+        <p>O silício só conduz corrente em certas condições. Ao inserir átomos de outros elementos no cristal (dopagem), controlamos a passagem de elétrons. Assim o transistor age como um interruptor: ligado é 1, desligado é 0. Um microprocessador moderno reúne bilhões deles.</p>
+      </article>
+      <article class="card">
+        <h3>Eletricidade e calor</h3>
+        <p>Quando a corrente passa por um circuito, parte da energia vira calor (efeito Joule: P = R · I²). Por isso processadores precisam de dissipador e cooler, e data centers gastam muita energia só com refrigeração.</p>
+      </article>
+      <article class="card">
+        <h3>Ondas e sinais</h3>
+        <p>Wi-Fi, Bluetooth e redes móveis levam dados por ondas eletromagnéticas. Na fibra óptica, os dados viajam como pulsos de luz presos dentro do fio pela reflexão total interna.</p>
+      </article>
+      <article class="card">
+        <h3>Sensores e sistemas embarcados</h3>
+        <p>Sensores de temperatura, luz e movimento transformam grandezas físicas em sinais elétricos. Microcontroladores como o Arduino leem esses sinais e executam o programa, como no termostato de uma geladeira.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 03 - TRÊS FÍSICOS -->
+  <section id="fisicos">
+    <h2>Três físicos que mudaram a tecnologia</h2>
+
+    <article class="card fisico">
+      <h3>James Clerk Maxwell (1831–1879)</h3>
+      <p><strong>Contexto:</strong> nasceu em Edimburgo, na Escócia, durante a Revolução Industrial, quando eletricidade e magnetismo ainda eram vistos como fenômenos separados.</p>
+      <p><strong>Trajetória:</strong> a partir dos experimentos de Faraday, reuniu eletricidade, magnetismo e luz em um único conjunto de equações, publicado na década de 1860. Elas previram que existem ondas eletromagnéticas e que a luz é uma delas. Heinrich Hertz confirmou a previsão em laboratório no fim dos anos 1880.</p>
+      <p><strong>Impacto:</strong> sem as equações de Maxwell não existiriam rádio, TV, Wi-Fi nem comunicação por fibra óptica.</p>
+    </article>
+
+    <article class="card fisico">
+      <h3>Albert Einstein (1879–1955)</h3>
+      <p><strong>Contexto:</strong> nasceu em Ulm, na Alemanha, e trabalhava como funcionário de um escritório de patentes na Suíça quando publicou seus primeiros grandes trabalhos, em 1905.</p>
+      <p><strong>Trajetória:</strong> explicou o efeito fotoelétrico propondo que a luz chega em pacotes de energia (fótons), o que lhe rendeu o Nobel de Física de 1921. Também formulou a relatividade restrita (1905) e a geral (1915), e em 1917 descreveu a emissão estimulada de luz, base do laser.</p>
+      <p><strong>Impacto:</strong> sensores de luz, câmeras digitais, células solares, lasers de fibra óptica e leitores ópticos usam essas ideias. O GPS também precisa de correções da relatividade para acertar a posição.</p>
+    </article>
+
+    <article class="card fisico">
+      <h3>John Bardeen (1908–1991)</h3>
+      <p><strong>Contexto:</strong> nasceu em Wisconsin, nos Estados Unidos, e trabalhou nos Laboratórios Bell, onde a indústria de telefonia buscava substituir as frágeis válvulas eletrônicas.</p>
+      <p><strong>Trajetória:</strong> em 1947, com Walter Brattain e William Shockley, criou o transistor, e os três ganharam o Nobel de Física de 1956. Em 1972 ganhou um segundo Nobel de Física, pela teoria da supercondutividade, feita com Cooper e Schrieffer. É a única pessoa com dois prêmios Nobel de Física.</p>
+      <p><strong>Impacto:</strong> o transistor é a peça básica de todo processador, memória e celular que usamos.</p>
+    </article>
+  </section>
+
+  <!-- 04 - SEJA FELIZ E RESPEITE O PRÓXIMO -->
+  <section id="respeito">
+    <h2>Seja feliz e respeite o próximo</h2>
+    <p>Tecnologia boa é feita por pessoas que se respeitam. Receba uma mensagem e deixe um recado positivo no mural da turma.</p>
+
+    <div class="box">
+      <p id="mensagem" class="mensagem" aria-live="polite">Clique no botão para receber uma mensagem.</p>
+      <button type="button" id="nova-msg">Nova mensagem</button>
+    </div>
+
+    <form id="form-mural" class="box">
+      <label for="recado">Escreva um recado gentil para a turma
+        <input id="recado" type="text" maxlength="120" placeholder="Ex.: Obrigado por me ajudar no código!">
+      </label>
+      <button type="submit">Publicar no mural</button>
+      <p id="erro-mural" class="resultado erro" role="alert"></p>
+    </form>
+    <ul id="mural" class="mural"></ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Diferenças fazem a turma mais forte. Aqui cabe todo mundo.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LabQuímica – Soluções e pH</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <span class="logo">LabQuímica</span>
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#calculadora">Calculadora</a>
+    <a href="#substancias">Substâncias</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- 1. PÁGINA INICIAL -->
+  <section id="inicio" class="page">
+    <h1>Soluções e pH</h1>
+    <p>Aplicação para estudar acidez e basicidade de soluções: calcule pH, molaridade e diluições e guarde as substâncias que você já analisou.</p>
+    <div class="grid">
+      <a class="card" href="#calculadora"><h3>Calculadora</h3><p>pH e pOH, molaridade e diluição.</p></a>
+      <a class="card" href="#substancias"><h3>Substâncias</h3><p>Cadastre, pesquise, edite e exclua registros.</p></a>
+    </div>
+  </section>
+
+  <!-- 2. MÓDULO INTERATIVO: CALCULADORA -->
+  <section id="calculadora" class="page" hidden>
+    <h1>Calculadora</h1>
+
+    <form id="form-ph" class="box">
+      <h2>pH e pOH</h2>
+      <p class="dica">Considera ácido ou base forte, totalmente ionizado.</p>
+      <label>Tipo
+        <select id="ph-tipo"><option value="acido">Ácido forte</option><option value="base">Base forte</option></select>
+      </label>
+      <label>Concentração (mol/L)
+        <input id="ph-conc" type="number" step="any" placeholder="Ex.: 0.001">
+      </label>
+      <button>Calcular</button>
+      <p class="resultado" id="res-ph"></p>
+    </form>
+
+    <form id="form-mol" class="box">
+      <h2>Molaridade</h2>
+      <p class="dica">M = massa ÷ (massa molar × volume)</p>
+      <label>Massa do soluto (g)<input id="mol-massa" type="number" step="any" placeholder="Ex.: 5.85"></label>
+      <label>Massa molar (g/mol)<input id="mol-mm" type="number" step="any" placeholder="Ex.: 58.5"></label>
+      <label>Volume da solução (L)<input id="mol-vol" type="number" step="any" placeholder="Ex.: 0.5"></label>
+      <button>Calcular</button>
+      <p class="resultado" id="res-mol"></p>
+    </form>
+
+    <form id="form-dil" class="box">
+      <h2>Diluição</h2>
+      <p class="dica">C1 × V1 = C2 × V2 (descobre o volume final V2)</p>
+      <label>Concentração inicial C1 (mol/L)<input id="dil-c1" type="number" step="any" placeholder="Ex.: 2"></label>
+      <label>Volume inicial V1 (mL)<input id="dil-v1" type="number" step="any" placeholder="Ex.: 100"></label>
+      <label>Concentração final C2 (mol/L)<input id="dil-c2" type="number" step="any" placeholder="Ex.: 0.5"></label>
+      <button>Calcular</button>
+      <p class="resultado" id="res-dil"></p>
+    </form>
+  </section>
+
+  <!-- 3. GESTÃO DE DADOS: CRUD -->
+  <section id="substancias" class="page" hidden>
+    <h1>Substâncias</h1>
+
+    <form id="form-sub" class="box">
+      <h2 id="titulo-form">Nova substância</h2>
+      <input type="hidden" id="sub-id">
+      <label>Nome<input id="sub-nome" required maxlength="40" placeholder="Ex.: Vinagre"></label>
+      <label>Fórmula (opcional)<input id="sub-formula" maxlength="20" placeholder="Ex.: CH3COOH"></label>
+      <label>pH (0 a 14)<input id="sub-ph" type="number" step="0.1" min="0" max="14" required placeholder="Ex.: 2.4"></label>
+      <label>Observação<input id="sub-obs" maxlength="80" placeholder="Ex.: Uso doméstico"></label>
+      <button>Salvar</button>
+      <button type="button" id="cancelar" class="sec" hidden>Cancelar edição</button>
+    </form>
+
+    <div class="filtros">
+      <input id="busca" type="search" placeholder="Pesquisar por nome ou fórmula">
+      <select id="filtro">
+        <option value="">Todas</option><option>Ácida</option><option>Neutra</option><option>Básica</option>
+      </select>
+    </div>
+
+    <div class="tabela-wrap">
+      <table>
+        <thead><tr><th>Nome</th><th>Fórmula</th><th>pH</th><th>Classe</th><th>Observação</th><th></th></tr></thead>
+        <tbody id="tabela"></tbody>
+      </table>
+    </div>
+    <p id="vazio" class="dica" hidden>Nenhuma substância encontrada. Use o formulário acima para cadastrar.</p>
+  </section>
+
+  <!-- 4. ROTEIRO DA APRESENTAÇÃO -->
+  <section id="roteiro" class="page" hidden>
+    <h1>Roteiro da apresentação</h1>
+    <ol>
+      <li>Início: apresente o tema e o objetivo do sistema.</li>
+      <li>Calculadora: calcule o pH de HCl 0,001 mol/L (resultado: 3).</li>
+      <li>Calculadora: calcule a molaridade de 5,85 g de NaCl em 0,5 L (resultado: 0,2 mol/L).</li>
+      <li>Calculadora: faça uma diluição de 100 mL a 2 mol/L para 0,5 mol/L.</li>
+      <li>Substâncias: cadastre uma nova, pesquise, filtre por classe, edite e exclua.</li>
+      <li>Recarregue a página para mostrar que os dados continuam salvos.</li>
+    </ol>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
